@@ -14,6 +14,7 @@ from pathlib import Path
 from auditor.classifier.model import classify, load_model
 from auditor.config import load_policy
 from auditor.ingest import parse, read_lines
+from auditor.llm_judge import OllamaJudge
 from auditor.rules import run_rules
 
 TEXT_RULES = {"threat", "abuse", "false_promise"}
@@ -84,13 +85,18 @@ def main():
     parser.add_argument("input")
     parser.add_argument("--out", default="out/results.jsonl")
     parser.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+    parser.add_argument("--llm", action="store_true",
+                        help="ask a local Ollama model about review cases")
     args = parser.parse_args()
+    judge = OllamaJudge() if args.llm else None
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     scores, totals, start = Scores(), Counter(), time.perf_counter()
     with out.open("w", encoding="utf-8") as f:
         for result in audit_file(args.input, load_policy(), args.workers):
+            if judge:
+                judge.annotate(result)
             f.write(json.dumps(result, ensure_ascii=False) + "\n")
             totals["calls"] += 1
             if "error" in result:
