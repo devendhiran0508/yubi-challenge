@@ -1,0 +1,20 @@
+# Thresholds live here so a policy change needs no code change.
+calling_hours:
+  timezone: Asia/Kolkata
+  start: "08:00"   # allowed from this time
+  end: "19:00"     # calls starting after this time are violations
+
+amount_tolerance: "0.00"   # rupees
+
+classifier:
+  flag_threshold: 0.80     # at or above: flag
+  review_threshold: 0.50   # between the two: send for review
+
+severity:
+  calling_hours: high
+  identity_before_disclosure: critical
+  wrong_amount: high
+  opt_out: critical
+  threat: critical
+  abuse: critical
+  false_promise: high

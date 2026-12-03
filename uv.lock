@@ -1740,6 +1740,7 @@ dependencies = [
     { name = "scikit-learn" },
     { name = "sqlalchemy" },
     { name = "streamlit" },
+    { name = "tzdata" },
     { name = "uvicorn" },
 ]
 
@@ -1761,6 +1762,7 @@ requires-dist = [
     { name = "scikit-learn", specifier = ">=1.9.1" },
     { name = "sqlalchemy", specifier = ">=2.1.9" },
     { name = "streamlit", specifier = ">=1.68.0" },
+    { name = "tzdata", specifier = ">=2026.6" },
     { name = "uvicorn", specifier = ">=0.55.0" },
 ]
 
