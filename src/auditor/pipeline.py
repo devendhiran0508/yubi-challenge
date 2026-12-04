@@ -84,7 +84,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("input")
     parser.add_argument("--out", default="out/results.jsonl")
-    parser.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+    # More than 4 was slower and used more memory in our benchmark.
+    parser.add_argument("--workers", type=int, default=min(4, os.cpu_count() or 1))
     parser.add_argument("--llm", action="store_true",
                         help="ask a local Ollama model about review cases")
     args = parser.parse_args()

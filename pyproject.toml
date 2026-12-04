@@ -3,17 +3,10 @@ name = "yubi-challenge"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.165.0",
-    "pandas>=3.1.2",
     "pydantic>=2.14.4",
-    "python-multipart>=0.0.34",
     "pyyaml>=6.0.4",
-    "requests>=2.34.2",
     "scikit-learn>=1.9.1",
-    "sqlalchemy>=2.1.9",
-    "streamlit>=1.68.0",
     "tzdata>=2026.6",
-    "uvicorn>=0.55.0",
 ]
 
 [dependency-groups]
@@ -22,4 +15,9 @@ dev = [
     "hypothesis>=6.170.27",
     "psutil>=7.2.2",
     "pytest>=9.2.0",
+]
+ui = [
+    "fastapi>=0.165.1",
+    "streamlit>=1.68.0",
+    "uvicorn>=0.55.0",
 ]
