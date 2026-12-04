@@ -44,7 +44,7 @@ Machine: Windows 11, 12 logical CPUs, 8.2 GB RAM, Python 3.12; 100,000 short syn
 | 4 | 41.5 | 2411 | 872 MB |
 | 12 | 71.7 | 1395 | 1855 MB |
 
-Per-call latency: [P50 / P95 / P99 from benchmarks/latency.py].
+Per-call latency: [P50 0.58 ms / P95 0.85 ms / P99 1.53 ms from benchmarks/latency.py].
 
 First Docker build and run: 2 min 52 s, after splitting dependencies (previously 5 min 11 s).
 
